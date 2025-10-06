@@ -1,0 +1,31 @@
+default_agent: strands_claude_getting_started
+agents:
+  strands_claude_getting_started:
+    name: strands_claude_getting_started
+    entrypoint: D:/Desktop/aws demo/strands_claude.py
+    platform: linux/arm64
+    container_runtime: none
+    aws:
+      execution_role: arn:aws:iam::704444257716:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-8556fc4504
+      execution_role_auto_create: false
+      account: '704444257716'
+      region: us-west-2
+      ecr_repository: 704444257716.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-strands_claude_getting_started
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: strands_claude_getting_started-TdIczgGCeB
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:704444257716:runtime/strands_claude_getting_started-TdIczgGCeB
+      agent_session_id: 2ca85151-acb5-41a9-beb5-9f3e4cbb47c1
+    codebuild:
+      project_name: bedrock-agentcore-strands_claude_getting_started-builder
+      execution_role: arn:aws:iam::704444257716:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-8556fc4504
+      source_bucket: bedrock-agentcore-codebuild-sources-704444257716-us-west-2
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
